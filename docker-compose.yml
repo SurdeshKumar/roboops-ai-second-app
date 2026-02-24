@@ -1,0 +1,39 @@
+# RoboOps AI - local development stack
+# Run: docker compose up -d
+# Backend: http://localhost:8080  Frontend: run separately with npm run dev (or add frontend service)
+
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: roboops
+      POSTGRES_PASSWORD: roboops
+      POSTGRES_DB: roboops
+    ports:
+      - "5432:5432"
+    volumes:
+      - roboops_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roboops"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgresql://roboops:roboops@db:5432/roboops
+      SECRET_KEY: dev-secret-key-change-in-production
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  roboops_pg_data:

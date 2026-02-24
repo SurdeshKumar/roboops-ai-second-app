@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg-primary: #0c1222;
+  --bg-card: #111827;
+  --accent: #22c55e;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 font-sans antialiased min-h-screen;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-slate-900; }
+::-webkit-scrollbar-thumb { @apply bg-slate-600 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+
+/* ---- Loading spinner ---- */
+@keyframes spin-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid rgba(255,255,255,0.15);
+  border-top-color: #4ade80;
+  border-radius: 50%;
+  animation: spin-ring 0.7s linear infinite;
+}
+.spinner-lg {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-width: 3px;
+}
+
+/* ---- Error banner ---- */
+.error-banner {
+  @apply text-red-300 text-sm bg-red-500/10 border border-red-500/30 rounded-lg px-4 py-3 flex items-start gap-2;
+}
+.error-banner svg {
+  @apply w-5 h-5 text-red-400 shrink-0 mt-0.5;
+}
+
+/* ---- Card hover ---- */
+.card {
+  @apply rounded-xl border border-slate-800 bg-slate-900/50 transition-all duration-200;
+}
+.card:hover {
+  @apply border-slate-700 shadow-lg shadow-slate-900/50;
+}
+
+/* ---- Input styles ---- */
+.input {
+  @apply w-full rounded-lg border border-slate-700 bg-slate-800 text-white px-3 py-2.5
+         focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none
+         placeholder:text-slate-500 transition-colors text-sm;
+}
+.input-error {
+  @apply border-red-500/60 focus:ring-red-500;
+}
+.input-hint {
+  @apply text-xs text-slate-500 mt-1;
+}
+.field-error {
+  @apply text-xs text-red-400 mt-1;
+}
+
+/* ---- Button ---- */
+.btn-primary {
+  @apply px-4 py-2.5 rounded-lg bg-brand-500 text-white font-medium
+         hover:bg-brand-600 disabled:opacity-50 disabled:cursor-not-allowed
+         transition-all duration-200 text-sm flex items-center justify-center gap-2;
+}
+.btn-secondary {
+  @apply px-4 py-2.5 rounded-lg border border-slate-600 text-slate-300
+         hover:bg-slate-800 transition-all duration-200 text-sm;
+}
+
+/* ---- Risk gauge bar ---- */
+.risk-bar {
+  @apply h-2 rounded-full bg-slate-700 overflow-hidden;
+}
+.risk-bar-fill {
+  @apply h-full rounded-full transition-all duration-500;
+}
+
+/* ---- Pulse dot ---- */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse-dot {
+  @apply w-2 h-2 rounded-full;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
